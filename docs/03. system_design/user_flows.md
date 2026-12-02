@@ -201,6 +201,228 @@ Customer-facing accounts and portals are not included in the initial release.
 
 ---
 
-**Document status:** Flows 1 and 2 documented. Pending 9 flows.
+## 3. Vehicle Management
 
-**Next flow:** Vehicle Management.
+### Overview
+
+This flow describes how workshop administrators register, identify, search, and manage customer vehicles.
+
+Each vehicle must be associated with a customer, while preserving its service history independently of ownership changes.
+
+### Vehicle Registration
+
+The system must allow administrators to register vehicles using the following information:
+
+- Make (required).
+- Model (required).
+- Year (required).
+- VIN (optional, when unavailable or unreadable).
+- License plate (to be defined).
+- Color (optional).
+- Mileage (to be defined).
+- Associated customer (required).
+
+### Vehicle Identification
+
+**Primary identification: VIN**
+
+- The VIN is the primary vehicle identifier.
+- When available, it must be used to identify the vehicle and detect duplicate registrations.
+- The system must prevent the same VIN from being assigned to multiple vehicle records.
+
+**Alternative identification**
+
+When the VIN is unavailable or unreadable, the system must allow administrators to identify and register the vehicle using a combination of:
+
+- Customer's full name.
+- Customer's phone number.
+- Vehicle make.
+- Vehicle model.
+- License plate.
+
+This alternative combination should help identify potential matches. However, it must not be treated as definitive proof that two records represent the same vehicle.
+
+The system should warn administrators about possible duplicate records and allow them to verify the information.
+
+### Customer-Vehicle Relationship
+
+- A customer can be associated with multiple vehicles.
+- Each vehicle must have an associated current owner.
+- Vehicle records must remain independent of customer records.
+- A vehicle's service history must remain associated with the vehicle, not exclusively with its current owner.
+
+### Ownership Changes
+
+When a vehicle changes ownership:
+
+1. The administrator locates the vehicle record.
+2. The administrator selects the option to change its owner.
+3. The administrator searches for the new customer or registers a new one.
+4. The administrator confirms the ownership change.
+5. The system updates the vehicle's current owner.
+6. The system preserves the previous ownership information and historical records.
+
+### Ownership History
+
+The system must preserve ownership history, including:
+
+- Previous owner's information.
+- New owner's information.
+- Ownership start date.
+- Ownership end date.
+
+This information will allow administrators to identify who owned the vehicle when a particular service or work order was registered.
+
+### Service History Preservation
+
+A vehicle's historical records must remain available after an ownership change.
+
+For example, if a customer sells a vehicle to another customer, the system must preserve all previous diagnostics, quotations, work orders, services, and warranties associated with that vehicle.
+
+Historical records should retain their original customer association, allowing administrators to distinguish services performed under previous ownership from those performed under current ownership.
+
+### Initial Release Limitations
+
+- Vehicle management will be available only to authorized workshop administrators.
+- Customer-facing vehicle management and history access are outside the initial release scope.
+- Additional ownership management rules will be defined during the development of this flow.
+
+## 4. Vehicle Intake and Diagnosis
+
+### Overview
+
+This flow describes how a vehicle is received by the workshop, inspected, diagnosed, and documented before any repair work order is created.
+
+The initial vehicle intake is performed physically and outside SAM. Once the customer authorizes the diagnostic process, the workshop performs the necessary inspections and records the diagnostic information in SAM.
+
+A diagnosis must be an independent record and must not depend on the creation of a work order.
+
+### Physical Vehicle Intake
+
+The initial vehicle intake is performed manually by workshop personnel.
+
+During this stage:
+
+- Customer information is collected.
+- Vehicle information is collected.
+- The customer's reported problem or requested service is recorded physically.
+- The vehicle is prepared for inspection and diagnosis.
+
+No vehicle intake record is created in SAM during this initial physical process.
+
+### Diagnostic Authorization
+
+Before performing the diagnostic process, the customer must authorize the diagnostic service.
+
+- If the customer authorizes the diagnosis, the workshop proceeds with the inspection.
+- If the customer rejects the diagnosis, no diagnostic record or work order is created in SAM.
+
+The diagnostic service may be charged independently of any subsequent repair work.
+
+### Vehicle Inspection
+
+The workshop performs the necessary inspections to identify potential problems.
+
+The diagnostic process may include:
+
+- Visual inspection.
+- Mechanical inspection.
+- Electrical inspection.
+- OBD-II scanner readings.
+
+The inspections performed depend on the reported problem and the vehicle's condition.
+
+### Diagnostic Checklist
+
+SAM must provide a predefined diagnostic checklist organized into vehicle system categories.
+
+Initial categories may include:
+
+- Engine.
+- Transmission.
+- Electrical System.
+- Suspension.
+- Steering.
+- Braking System.
+- Cooling System.
+
+The administrator selects the relevant categories and marks the findings identified during the inspection.
+
+The checklist must also allow administrators to add observations and additional findings through text fields.
+
+The initial release will use a predefined checklist. Custom checklist creation and advanced customization are outside the initial scope.
+
+### OBD-II Diagnostic Information
+
+During the initial release, OBD-II scanner information will be entered manually by the administrator.
+
+The system should allow administrators to record:
+
+- Diagnostic trouble codes (DTCs).
+- Scanner observations.
+- Related findings.
+
+Direct integration with OBD-II scanning devices may be considered for future releases.
+
+### Diagnostic Report
+
+After the inspection is completed, the administrator prepares a diagnostic report containing:
+
+- Vehicle information.
+- Diagnostic date.
+- Inspection categories.
+- Selected findings.
+- Additional observations.
+- OBD-II diagnostic codes, when applicable.
+- Recommended repairs or services.
+
+The diagnostic report must be stored independently and associated with the vehicle's historical records.
+
+### Independent Diagnosis Records
+
+Each diagnosis must have its own record and identifier, independent of any work order.
+
+This allows SAM to preserve diagnostic information even when the customer decides not to proceed with the recommended repairs.
+
+A diagnosis may exist without a corresponding quotation or work order.
+
+### Customer Decision
+
+After the diagnostic process is completed, the results and recommended repairs are presented to the customer.
+
+**Accepts the proposed repairs**
+
+- The administrator proceeds with quotation management.
+- The diagnostic record remains associated with the vehicle.
+- If the customer approves the quotation, a work order can be created.
+- The work order must reference the corresponding diagnostic record.
+
+**Rejects the proposed repairs**
+
+- The customer is charged only for the diagnostic service.
+- The diagnostic record remains stored in SAM.
+- No repair work order is created.
+- The vehicle retains its diagnostic history.
+
+### Diagnostic Attachments and Photographic Evidence
+
+Photographic evidence is planned as a future feature.
+
+The system may eventually allow administrators to:
+
+- Upload photographs related to a diagnosis.
+- Associate photographs with specific diagnostic findings.
+- Add descriptions or comments to uploaded images.
+- View photographic evidence alongside the diagnostic report.
+
+This functionality is not included in the initial release but should be considered during system design to support future expansion.
+
+### Initial Release Limitations
+
+- The initial physical vehicle intake is performed outside SAM.
+- Diagnostic information is entered manually by the administrator.
+- The checklist uses predefined categories and findings.
+- OBD-II scanner integration is not included.
+- Photographic attachments are planned for future releases.
+- Custom checklist creation is outside the initial scope.
+- Customer-facing diagnostic access is outside the initial release scope.
