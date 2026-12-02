@@ -427,7 +427,7 @@ This functionality is not included in the initial release but should be consider
 - Custom checklist creation is outside the initial scope.
 - Customer-facing diagnostic access is outside the initial release scope.
 
-# Flow 5 — Quotation Management
+# 5. Quotation Management
 
 **Status:** Approved  
 **Version:** 1.0
