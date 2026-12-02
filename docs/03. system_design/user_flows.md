@@ -426,3 +426,235 @@ This functionality is not included in the initial release but should be consider
 - Photographic attachments are planned for future releases.
 - Custom checklist creation is outside the initial scope.
 - Customer-facing diagnostic access is outside the initial release scope.
+
+# Flow 5 — Quotation Management
+
+**Status:** Approved  
+**Version:** 1.0
+
+## 1. Objective
+
+Define how the workshop administrator creates, manages, presents, and processes quotations based on vehicle diagnoses.
+
+The system must allow customers to authorize all or only selected repairs while maintaining accurate cost calculations and quotation records.
+
+## 2. Preconditions
+
+- A vehicle must have an existing diagnostic record.
+- The diagnostic must contain the identified failures and recommended repairs.
+- The customer and vehicle must already be registered in SAM.
+- The administrator must have access to the workshop account.
+
+## 3. Quotation Creation
+
+The administrator creates a quotation using the information from the diagnostic record.
+
+Each quotation must include:
+
+### Workshop Information
+- Workshop name.
+- Business address.
+- Contact information.
+
+### Customer Information
+- Customer name.
+- Contact phone number.
+
+### Vehicle Information
+- Make.
+- Model.
+- Year.
+- License plate, when available.
+
+### Diagnostic Reference
+- Associated diagnostic identification.
+- Diagnostic date.
+- Identified failures.
+- Recommended repairs.
+
+### Cost Breakdown
+
+The quotation must provide a detailed breakdown of costs:
+
+- Labor costs.
+- Required parts and their individual prices.
+- Materials and their individual prices.
+- Additional charges, when applicable.
+
+Each identified failure must have its own associated repair items and costs.
+
+## 4. Partial Repair Authorization
+
+Customers may authorize all or only selected repairs.
+
+The administrator uses checkboxes to identify which failures and corresponding repairs the customer authorizes.
+
+SAM must:
+
+- Display each failure separately.
+- Associate its repair items and costs with that failure.
+- Allow individual selection of the repairs authorized by the customer.
+- Calculate the subtotal using only the selected repairs.
+- Preserve the information about failures that were not authorized.
+
+Only authorized repairs may be included in the resulting work order.
+
+## 5. Quotation Summary
+
+Every quotation must display:
+
+- **Subtotal:** Sum of authorized labor, parts, and materials.
+- **Diagnostic Fee:** Displayed separately.
+- **Total:** Subtotal plus applicable additional charges.
+
+If the diagnostic fee has already been paid, SAM must identify it as paid and exclude it from the outstanding amount. If it remains unpaid, it must be included in the amount due.
+
+The quotation is an informational commercial document, not an electronic tax invoice.
+
+## 6. Quotation Modification
+
+- Each diagnostic may have one associated quotation.
+- The administrator may modify the quotation while its status is Pending.
+- Changes must update the corresponding costs and totals.
+- SAM will maintain one current quotation rather than generating independent quotation versions.
+- Once accepted, the quotation becomes locked against further modifications.
+
+## 7. Quotation Statuses
+
+SAM must support the following statuses:
+
+| Status | Description |
+|---|---|
+| Pending | The quotation has been presented to the customer and is awaiting a response. |
+| Accepted | The customer has authorized one or more repairs. |
+| Rejected | The customer has declined the proposed repairs. |
+| Expired | The quotation has exceeded its validity period. |
+
+### 7.1 Accepted Quotations
+
+When the customer accepts the quotation:
+
+1. The administrator records the accepted repairs.
+2. SAM changes the quotation status to Accepted.
+3. SAM displays a confirmation modal asking whether the administrator wants to continue with work order creation.
+4. The administrator can select Confirm or Cancel.
+
+**Confirm:**
+- SAM creates the work order.
+- Only authorized repairs are included.
+- The work order references the customer, vehicle, diagnostic, and quotation.
+
+**Cancel:**
+- The modal closes.
+- The quotation remains Accepted.
+- No work order is created.
+- The administrator may continue with work order creation later.
+
+### 7.2 Rejected Quotations
+
+When the customer rejects the quotation:
+
+- The administrator changes its status to Rejected.
+- SAM optionally allows the administrator to record a rejection reason.
+- An additional observation may also be entered.
+- Neither field is mandatory.
+- Norepair work order is created.
+
+The quotation remains available as a historical record.
+
+Suggested rejection reasons:
+
+Cost is too high.
+
+Customer decided not to proceed.
+
+Customer will repair the vehicle elsewhere.
+
+Other.
+
+7.3 Expired Quotations
+
+Each quotation has a validity period of seven days from its creation date.
+
+If the customer does not respond within this period:
+
+SAM automatically changes the quotation status to Expired.
+
+The administrator receives an in-system notification.
+
+The notification indicates that a new diagnosis is required if the customer wants to proceed.
+
+The expired quotation can no longer be accepted or modified.
+
+The previous quotation remains stored as a historical record.
+
+A new diagnostic record and a new quotation must be created before proceeding with repairs after expiration.
+
+Expired quotations must not be physically deleted from the database.
+
+## 8. Historical Records
+
+SAM must preserve quotation records and their relationships with:
+
+Customers.
+
+Vehicles.
+
+Diagnostic records.
+
+Authorized and unauthorized repairs.
+
+Resulting work orders, when applicable.
+
+Historical quotations must remain available for administrative consultation, even when rejected or expired.
+
+## 9. Business Rules
+
+A quotation must originate from an existing diagnostic record.
+
+Each diagnostic may have only one associated quotation.
+
+A quotation may be modified only while Pending.
+
+A quotation must be locked after acceptance.
+
+Customers may authorize individual failures and their associated repairs.
+
+Only authorized repairs may be transferred to a work order.
+
+Work order creation requires explicit administrator confirmation.
+
+Canceling the confirmation modal must not create a work order.
+
+Rejection reasons are optional.
+
+Quotation validity is seven days.
+
+Expired quotations require a new diagnosis before new repair authorization.
+
+Historical quotations must be preserved.
+
+Diagnostic fees must be clearly identified as paid or unpaid to prevent duplicate charges.
+
+## 10. Out of Scope
+
+The following features are not included in the initial release:
+
+Automatic customer notifications.
+
+Customer-facing quotation portals.
+
+Electronic signatures.
+
+Electronic tax invoicing.
+
+Multiple quotation versions.
+
+Automatic OBD-II scanner integration.
+
+## 11. Expected Outcome
+
+SAM provides a controlled quotation process that connects vehicle diagnoses with customer authorization and work order creation.
+
+The system ensures that the workshop performs only authorized repairs, maintains accurate cost information, and preserves quotation history for future consultation.
+
