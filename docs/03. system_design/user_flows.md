@@ -1293,4 +1293,5 @@ SAM provides a centralized view of workshop activity, financial information, inv
 ---
 
 ### Notes:
-- Out of Scope sections are possible future releases
+- Out of Scope sections are possible future releases.
+- Updates to be released soon.
