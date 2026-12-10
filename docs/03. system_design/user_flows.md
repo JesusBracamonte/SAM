@@ -1,1297 +1,510 @@
 # SAM — User Flows
 
-**Document:** User Flows  
-**Version:** 0.1  
-**Status:** Version 0.1
+**Version:** 1.1  
+**Status:** Approved  
+**Project:** SAM — Workshop Management System
 
-This document describes the main workflows within SAM, including user actions, system responses, alternative paths, and possible errors.
+## 1. Purpose
 
-The purpose is to define how the system should behave before starting implementation.
+This document describes the main user flows of SAM. It defines how the workshop account interacts with the system and how the main operational processes are expected to work.
 
----
+These flows guide the database, backend, and frontend implementation.
 
-# 1. Authentication and Workshop Access
+## 2. General Rules
 
-## 1.1 Overview
+- SAM V1 uses one general account per workshop.
+- The workshop account is shared by the owner and authorized personnel.
+- Employees do not have individual login accounts or permissions in V1.
+- Workshop data must remain isolated from other workshops.
+- Every operational record belongs to a workshop.
+- Historical records must preserve relevant information even when related information changes.
+- The system must validate operations before saving them.
 
-SAM uses a single account per workshop in its initial release.
+## 3. Flow 1 — Account Registration
 
-The account belongs to the workshop rather than to an individual person. The workshop owner is registered as the responsible person, while the account credentials are shared by authorized workshop personnel, such as the owner and receptionist.
+### 3.1. Registration
 
-Individual user profiles and permissions are planned for future releases.
+The workshop owner creates the workshop account by providing:
 
-## 1.2 Workshop Registration
-
-### 1.2.1 Required Information
-
-**Workshop Information**
-- Workshop name.
 - Owner's full name.
-- Business address.
-- Workshop phone number.
-- Workshop contact email.
-- Workshop specialization.
-
-**Account Credentials**
-- Username or login email.
-- Password.
-- Password confirmation.
-
-### 1.2.2 Main Flow
-
-1. The user opens the SAM registration page.
-2. The user enters the workshop information.
-3. The user enters the account credentials.
-4. The system validates all required fields.
-5. The system checks whether the username or login email is already registered.
-6. The system checks whether the workshop is already registered.
-7. If all validations pass, the system securely processes the password.
-8. The system creates the workshop account and stores the associated workshop information.
-9. The system confirms successful registration.
-10. The system redirects the user to the login page.
-
-### 1.2.3 Alternative Flows and Errors
-
-- **Missing information:** The system identifies incomplete required fields and requests corrections.
-- **Invalid information:** The system displays validation messages.
-- **Duplicate credentials:** The system prevents registration if the username or login email is already associated with an account.
-- **Duplicate workshop:** The system prevents registration if the workshop is identified as already registered.
-- **Password mismatch:** The system requests matching passwords.
-- **Registration failure:** The system displays an error and does not create an incomplete account.
-
-## 1.3 Login
-
-### 1.3.1 Main Flow
-
-1. The user opens the SAM login page.
-2. The user enters the workshop username or login email.
-3. The user enters the account password.
-4. The system validates the credentials.
-5. The system establishes an authenticated session.
-6. The system redirects the user to the workshop dashboard.
-
-### 1.3.2 Alternative Flows and Errors
-
-- **Incorrect credentials:** The system displays an authentication error.
-- **Empty fields:** The system requests the missing information.
-- **Inactive or disabled account:** The system denies access and displays an appropriate message.
-- **Authentication service failure:** The system informs the user that login is temporarily unavailable.
-
-## 1.4 Workshop Access
-
-After successful authentication:
-
-- The system identifies the workshop associated with the account.
-- The system loads the workshop information.
-- The system displays the workshop dashboard.
-- The user can access the available administrative modules.
-
-**All workshop records must remain associated with their corresponding workshop account.**
-
-## 1.5 Logout
-
-### Main Flow
-
-1. The user selects the logout option.
-2. The system terminates the authenticated session.
-3. The system redirects the user to the login page.
-4. The user must authenticate again to access the workshop dashboard.
-
-## 1.6 Initial Release Limitations
-
-The initial release will use the following access model:
-
-- One account per workshop.
-- One set of login credentials per workshop.
-- Shared credentials for the owner and receptionist.
-- No individual employee accounts.
-- No profile selection.
-- No individual user permissions.
-
-Future releases may introduce multiple profiles within a workshop account, allowing individual access, roles, and permissions.
-
----
-
-# 2. Customer Management
-
-## 2.1 Overview
-
-The Customer Management module allows the workshop administration to register, search, consult, and update customer information.
-
-Each customer record must be associated with the workshop account.
-
-A customer may own or bring multiple vehicles to the workshop. Therefore, customer information must be stored independently from vehicle information.
-
-## 2.2 Customer Registration
-
-### 2.2.1 Main Flow
-
-1. The administrator opens the Customer Management module.
-2. The administrator selects the option to register a new customer.
-3. The system displays the customer registration form.
-4. The administrator enters the customer's information.
-5. The system validates the required fields.
-6. The system checks for possible existing customer records.
-7. If no duplicate is identified, the system saves the customer record.
-8. The system confirms successful registration.
-
-### 2.2.2 Alternative Flows and Errors
-
-- **Missing information:** The system identifies incomplete required fields.
-- **Invalid information:** The system displays validation messages.
-- **Possible duplicate customer:** The system warns the administrator if a similar customer record already exists.
-- **Registration failure:** The system displays an error and does not save an incomplete record.
-
-## 2.3 Customer Search and Consultation
-
-### 2.3.1 Main Flow
-
-1. The administrator opens the Customer Management module.
-2. The administrator enters a search term, such as the customer's name or phone number.
-3. The system searches the workshop's customer records.
-4. The system displays matching results.
-5. The administrator selects a customer.
-6. The system displays the customer's information and associated vehicle records.
-7. The administrator can access the customer's service history.
-
-### 2.3.2 Alternative Flows
-
-- **No matching results:** The system informs the administrator that no customers were found.
-- **Incomplete search:** The system allows the administrator to modify the search criteria.
-
-## 2.4 Customer Information Update
-
-### 2.4.1 Main Flow
-
-1. The administrator searches for and selects a customer.
-2. The administrator selects the option to edit customer information.
-3. The system displays the existing customer information.
-4. The administrator modifies the necessary fields.
-5. The system validates the changes.
-6. The system saves the updated information.
-7. The system confirms successful modification.
-
-### 2.4.2 Alternative Flows and Errors
-
-- **Invalid information:** The system requests corrections.
-- **Update failure:** The system informs the administrator that the changes could not be saved.
-
-## 2.5 Customer History
-
-The system must allow the administrator to consult the customer's historical information, including:
-
-- Associated vehicles.
-- Previous work orders.
-- Diagnostic and repair history.
-- Quotations and service records.
-
-Historical records must remain available even if the customer's contact information is updated.
-
-## 2.6 Initial Release Limitations
-
-The initial release will focus on:
-
-- Customer registration.
-- Customer search.
-- Customer information consultation and updates.
-- Association between customers and vehicles.
-- Access to historical service records.
-
-Customer-facing accounts and portals are not included in the initial release.
-
----
-
-# 3. Vehicle Management
-
-## Overview
-
-This flow describes how workshop administrators register, identify, search, and manage customer vehicles.
-
-Each vehicle must be associated with a customer, while preserving its service history independently of ownership changes.
-
-## 3.1 Vehicle Registration
-
-The system must allow administrators to register vehicles using the following information:
-
-- Make (required).
-- Model (required).
-- Year (required).
-- VIN (optional, when unavailable or unreadable).
-- License plate (to be defined).
-- Color (optional).
-- Mileage (to be defined).
-- Associated customer (required).
-
-## 3.2 Vehicle Identification
-
-### 3.2.1 Primary identification: VIN
-
-- The VIN is the primary vehicle identifier.
-- When available, it must be used to identify the vehicle and detect duplicate registrations.
-- The system must prevent the same VIN from being assigned to multiple vehicle records.
-
-### 3.2.2 Alternative identification
-
-When the VIN is unavailable or unreadable, the system must allow administrators to identify and register the vehicle using a combination of:
-
-- Customer's full name.
-- Customer's phone number.
-- Vehicle make.
-- Vehicle model.
-- License plate.
-
-This alternative combination should help identify potential matches. However, it must not be treated as definitive proof that two records represent the same vehicle.
-
-The system should warn administrators about possible duplicate records and allow them to verify the information.
-
-## 3.3 Customer-Vehicle Relationship
-
-- A customer can be associated with multiple vehicles.
-- Each vehicle must have an associated current owner.
-- Vehicle records must remain independent of customer records.
-- A vehicle's service history must remain associated with the vehicle, not exclusively with its current owner.
-
-## 3.4 Ownership Changes
-
-When a vehicle changes ownership:
-
-- The administrator locates the vehicle record.
-- The administrator selects the option to change its owner.
-- The administrator searches for the new customer or registers a new one.
-- The administrator confirms the ownership change.
-- The system updates the vehicle's current owner.
-- The system preserves the previous ownership information and historical records.
-
-## 3.5 Ownership History
-
-The system must preserve ownership history, including:
-
-- Previous owner's information.
-- New owner's information.
-- Ownership start date.
-- Ownership end date.
-
-This information will allow administrators to identify who owned the vehicle when a particular service or work order was registered.
-
-## 3.6 Service History Preservation
-
-A vehicle's historical records must remain available after an ownership change.
-
-For example, if a customer sells a vehicle to another customer, the system must preserve all previous diagnostics, quotations, work orders, services, and warranties associated with that vehicle.
-
-Historical records should retain their original customer association, allowing administrators to distinguish services performed under previous ownership from those performed under current ownership.
-
-## 3.7 Initial Release Limitations
-
-- Vehicle management will be available only to authorized workshop administrators.
-- Customer-facing vehicle management and history access are outside the initial release scope.
-- Additional ownership management rules will be defined during the development of this flow.
-
----
-
-# 4. Vehicle Intake and Diagnosis
-
-## Overview
-
-This flow describes how a vehicle is received by the workshop, inspected, diagnosed, and documented before any repair work order is created.
-
-The initial vehicle intake is performed physically and outside SAM. Once the customer authorizes the diagnostic process, the workshop performs the necessary inspections and records the diagnostic information in SAM.
-
-A diagnosis must be an independent record and must not depend on the creation of a work order.
-
-## 4.1 Physical Vehicle Intake
-
-The initial vehicle intake is performed manually by workshop personnel.
-
-During this stage:
-
-- Customer information is collected.
-- Vehicle information is collected.
-- The customer's reported problem or requested service is recorded physically.
-- The vehicle is prepared for inspection and diagnosis.
-
-No vehicle intake record is created in SAM during this initial physical process.
-
-## 4.2 Diagnostic Authorization
-
-Before performing the diagnostic process, the customer must authorize the diagnostic service.
-
-- If the customer authorizes the diagnosis, the workshop proceeds with the inspection.
-- If the customer rejects the diagnosis, no diagnostic record or work order is created in SAM.
-
-The diagnostic service may be charged independently of any subsequent repair work.
-
-## 4.3 Vehicle Inspection
-
-The workshop performs the necessary inspections to identify potential problems.
-
-The diagnostic process may include:
-
-- Visual inspection.
-- Mechanical inspection.
-- Electrical inspection.
-- OBD-II scanner readings.
-
-The inspections performed depend on the reported problem and the vehicle's condition.
-
-## 4.4 Diagnostic Checklist
-
-SAM must provide a predefined diagnostic checklist organized into vehicle system categories.
-
-Initial categories may include:
-
-- Engine.
-- Transmission.
-- Electrical System.
-- Suspension.
-- Steering.
-- Braking System.
-- Cooling System.
-
-The administrator selects the relevant categories and marks the findings identified during the inspection.
-
-The checklist must also allow administrators to add observations and additional findings through text fields.
-
-The initial release will use a predefined checklist. Custom checklist creation and advanced customization are outside the initial scope.
-
-## 4.5 OBD-II Diagnostic Information
-
-During the initial release, OBD-II scanner information will be entered manually by the administrator.
-
-The system should allow administrators to record:
-
-- Diagnostic trouble codes (DTCs).
-- Scanner observations.
-- Related findings.
-
-Direct integration with OBD-II scanning devices may be considered for future releases.
-
-## 4.6 Diagnostic Report
-
-After the inspection is completed, the administrator prepares a diagnostic report containing:
-
-- Vehicle information.
-- Diagnostic date.
-- Inspection categories.
-- Selected findings.
-- Additional observations.
-- OBD-II diagnostic codes, when applicable.
-- Recommended repairs or services.
-
-The diagnostic report must be stored independently and associated with the vehicle's historical records.
-
-## 4.7 Independent Diagnosis Records
-
-Each diagnosis must have its own record and identifier, independent of any work order.
-
-This allows SAM to preserve diagnostic information even when the customer decides not to proceed with the recommended repairs.
-
-A diagnosis may exist without a corresponding quotation or work order.
-
-## 4.8 Customer Decision
-
-After the diagnostic process is completed, the results and recommended repairs are presented to the customer.
-
-### 4.8.1 Accepts the proposed repairs
-
-- The administrator proceeds with quotation management.
-- The diagnostic record remains associated with the vehicle.
-- If the customer approves the quotation, a work order can be created.
-- The work order must reference the corresponding diagnostic record.
-
-### 4.8.2 Rejects the proposed repairs
-
-- The customer is charged only for the diagnostic service.
-- The diagnostic record remains stored in SAM.
-- No repair work order is created.
-- The vehicle retains its diagnostic history.
-
-## 4.9 Diagnostic Attachments and Photographic Evidence
-
-Photographic evidence is planned as a future feature.
-
-The system may eventually allow administrators to:
-
-- Upload photographs related to a diagnosis.
-- Associate photographs with specific diagnostic findings.
-- Add descriptions or comments to uploaded images.
-- View photographic evidence alongside the diagnostic report.
-
-This functionality is not included in the initial release but should be considered during system design to support future expansion.
-
-## 4.10 Initial Release Limitations
-
-- The initial physical vehicle intake is performed outside SAM.
-- Diagnostic information is entered manually by the administrator.
-- The checklist uses predefined categories and findings.
-- OBD-II scanner integration is not included.
-- Photographic attachments are planned for future releases.
-- Custom checklist creation is outside the initial scope.
-- Customer-facing diagnostic access is outside the initial release scope.
-
---- 
-
-# 5. Quotation Management
-
-## Objective
-
-Define how the workshop administrator creates, manages, presents, and processes quotations based on vehicle diagnoses.
-
-The system must allow customers to authorize all or only selected repairs while maintaining accurate cost calculations and quotation records.
-
-## 5.1 Preconditions
-
-- A vehicle must have an existing diagnostic record.
-- The diagnostic must contain the identified failures and recommended repairs.
-- The customer and vehicle must already be registered in SAM.
-- The administrator must have access to the workshop account.
-
-## 5.2 Quotation Creation
-
-The administrator creates a quotation using the information from the diagnostic record.
-
-### 5.2.1 Workshop Information
+- Owner's date of birth.
 - Workshop name.
-- Business address.
-- Contact information.
+- Workshop contact information.
+- Login email or username.
+- Password.
 
-### 5.2.2 Customer Information
-- Customer name.
-- Contact phone number.
+The account and workshop are created as part of the registration process.
 
-### 5.2.3 Vehicle Information
+### 3.2. Duplicate Registration Prevention
+
+SAM must prevent duplicate account registration.
+
+The system must validate whether the login email or username is already registered and prevent duplicate workshop account creation according to the registration rules.
+
+Workshop names alone must not be treated as globally unique identifiers.
+
+### 3.3. Registration Completion
+
+After successful registration, the user is redirected to the login screen.
+
+### 3.4. Account Deactivation and Deletion
+
+A workshop account can be deactivated without immediately deleting its information.
+
+Deactivated accounts:
+
+- Cannot access normal workshop operations.
+- Retain their associated information.
+- May be reactivated through an authorized process.
+
+Permanent deletion requires an explicit request.
+
+After a permanent deletion request:
+
+1. Access to the account is blocked.
+2. A 30-day waiting period begins.
+3. The deletion request may be cancelled during this period.
+4. After the waiting period, controlled deletion begins.
+
+Account deletion and workshop data deletion must be treated as distinct operations. Records that must be retained for financial, warranty, legal, or operational reasons must be handled according to applicable retention requirements.
+
+## 4. Flow 2 — Authentication
+
+### 4.1. Login
+
+The user enters the workshop account's login credentials.
+
+SAM validates the credentials and checks the account status.
+
+If authentication succeeds, the backend creates a server-side session.
+
+### 4.2. Session Management
+
+Sessions are stored in PostgreSQL.
+
+The browser receives a secure cookie containing the session identifier. The actual session data remains on the server.
+
+The system must:
+
+- Expire inactive or invalid sessions.
+- Allow users to log out.
+- Revoke the session after logout.
+- Rotate the session identifier after authentication.
+- Prevent access when the workshop account is deactivated or pending permanent deletion.
+
+### 4.3. Workshop Context
+
+The authenticated workshop is identified through the server-side session.
+
+The frontend must never determine or override the active workshop identifier.
+
+All workshop-scoped operations must use the authenticated workshop context.
+
+## 5. Flow 3 — Vehicle Management
+
+### 5.1. Vehicle Registration
+
+A vehicle is registered with the following information:
+
+- VIN (Vehicle Identification Number), required.
 - Make.
 - Model.
 - Year.
-- License plate, when available.
+- License plate, optional.
+- Current customer.
 
-### 5.2.4 Diagnostic Reference
-- Associated diagnostic identification.
-- Diagnostic date.
-- Identified failures.
-- Recommended repairs.
+The VIN is the primary vehicle identification value within a workshop.
 
-### 5.2.5 Cost Breakdown
+### 5.2. Vehicle Identification
 
-The quotation must provide a detailed breakdown of costs:
+The VIN must be unique within the same workshop.
 
-- Labor costs.
-- Required parts and their individual prices.
-- Materials and their individual prices.
-- Additional charges, when applicable.
+The same VIN may exist in another workshop's records. Each workshop manages its own independent vehicle record.
 
-**Each identified failure must have its own associated repair items and costs.**
+SAM V1 does not share vehicle records or vehicle service history between workshops.
 
-## 5.3 Partial Repair Authorization
+License plates are optional because they may change during vehicle ownership transfers.
 
-Customers may authorize all or only selected repairs.
+### 5.3. Customer Relationship
 
-The administrator uses checkboxes to identify which failures and corresponding repairs the customer authorizes.
+Customers and vehicles are stored as separate records.
 
-SAM must:
+- A customer may have multiple vehicles.
+- A vehicle has one current customer.
+- A vehicle's current customer may be updated when ownership changes.
 
-- Display each failure separately.
-- Associate its repair items and costs with that failure.
-- Allow individual selection of the repairs authorized by the customer.
-- Calculate the subtotal using only the selected repairs.
-- Preserve the information about failures that were not authorized.
+SAM V1 does not maintain a separate vehicle ownership history table.
 
-**Only authorized repairs may be included in the resulting work order.**
+Historical work orders must preserve the customer information associated with the service at the time the work order was created.
 
-## 5.4 Quotation Summary
+### 5.4. Vehicle Updates
 
-Every quotation must display:
+Authorized workshop users may update vehicle information.
 
-- **Subtotal:** Sum of authorized labor, parts, and materials.
-- **Diagnostic Fee:** Displayed separately.
-- **Total:** Subtotal plus applicable additional charges.
+Changes to current vehicle or customer information must not alter historical work order information.
 
-If the diagnostic fee has already been paid, SAM must identify it as paid and exclude it from the outstanding amount. If it remains unpaid, it must be included in the amount due.
+## 6. Flow 4 — Vehicle Intake and Diagnosis
 
-The quotation is an informational commercial document, not an electronic tax invoice.
+### 6.1. Physical Intake
 
-## 5.5 Quotation Modification
+The vehicle is first received and inspected physically at the workshop.
 
-- Each diagnostic may have one associated quotation.
-- The administrator may modify the quotation while its status is Pending.
-- Changes must update the corresponding costs and totals.
-- SAM will maintain one current quotation rather than generating independent quotation versions.
-- Once accepted, the quotation becomes locked against further modifications.
+The workshop performs the initial intake process and obtains the customer's authorization to proceed with the diagnosis.
 
-## 5.6 Quotation Statuses
+### 6.2. Diagnosis
 
-SAM must support the following statuses:
+The diagnosis is recorded as a checklist of inspection items.
 
-| Status | Description |
-|---|---|
-| Pending | The quotation has been presented to the customer and is awaiting a response. |
-| Accepted | The customer has authorized one or more repairs. |
-| Rejected | The customer has declined the proposed repairs. |
-| Expired | The quotation has exceeded its validity period. |
+Each diagnosis item may have one of the following results:
 
-### 5.6.1 Accepted Quotations
+- `PASS`
+- `FAIL`
+- `NEEDS_ATTENTION`
+- `NOT_INSPECTED`
 
-When the customer accepts the quotation:
+The diagnosis must be associated with the vehicle and workshop.
 
-1. The administrator records the accepted repairs.
-2. SAM changes the quotation status to Accepted.
-3. SAM displays a confirmation modal asking whether the administrator wants to continue with work order creation.
-4. The administrator can select Confirm or Cancel.
+### 6.3. Customer Rejects the Diagnosis
 
-**Confirm:**
-- SAM creates the work order.
-- Only authorized repairs are included.
-- The work order references the customer, vehicle, diagnostic, and quotation.
+If the customer rejects the diagnosis process or does not authorize it, the workshop may charge the applicable diagnosis fee and provide a report outside SAM.
 
-**Cancel:**
-- The modal closes.
-- The quotation remains Accepted.
-- No work order is created.
-- The administrator may continue with work order creation later.
+In this case:
 
-### 5.6.2 Rejected Quotations
+- No vehicle intake record is created in SAM.
+- No diagnosis record is saved in SAM.
+- The workshop may handle the report and payment outside the system.
 
-When the customer rejects the quotation:
+### 6.4. Diagnosis Fee
 
-- The administrator changes its status to Rejected.
-- SAM optionally allows the administrator to record a rejection reason.
-- An additional observation may also be entered.
-- Neither field is mandatory.
-- Norepair work order is created.
+When a diagnosis is registered in SAM, its applicable fee is stored with the diagnosis.
 
-**The quotation remains available as a historical record.**
-Suggested rejection reasons:
+The actual payment is recorded separately as a financial transaction.
 
-- Cost is too high.
-- Customer decided not to proceed.
-- Customer will repair the vehicle elsewhere.
-- Other.
+### 6.5. Diagnosis Attachments
 
-### 5.6.3 Expired Quotations
+Photo and file attachments are not included in V1.
 
-Each quotation has a validity period of seven days from its creation date.
+They may be considered for a future version.
 
-If the customer does not respond within this period:
-- SAM automatically changes the quotation status to Expired.
-- The administrator receives an in-system notification.
-- The notification indicates that a new diagnosis is required if the customer wants to proceed.
-- The expired quotation can no longer be accepted or modified.
-- The previous quotation remains stored as a historical record.
-- A new diagnostic record and a new quotation must be created before proceeding with repairs after expiration.
-- Expired quotations must not be physically deleted from the database.
+## 7. Flow 5 — Quotation Management
 
-## 5.7 Historical Records
+### 7.1. Quotation Creation
 
-SAM must preserve quotation records and their relationships with:
+A quotation is optional and may be created after a diagnosis.
 
-- Customers.
-- Vehicles.
-- Diagnostic records.
-- Authorized and unauthorized repairs.
-- Resulting work orders, when applicable.
-- Historical quotations must remain available for administrative consultation, even when rejected or expired.
+Only one quotation may be created for a diagnosis.
 
-## 5.8 Business Rules
+The quotation may contain multiple items, each representing a fault or proposed repair.
 
-- A quotation must originate from an existing diagnostic record.
-- Each diagnostic may have only one associated quotation.
-- A quotation may be modified only while Pending.
-- A quotation must be locked after acceptance.
-- Customers may authorize individual failures and their associated repairs.
-- Only authorized repairs may be transferred to a work order.
-- Work order creation requires explicit administrator confirmation.
-- Canceling the confirmation modal must not create a work order.
-- Rejection reasons are optional.
-- Quotation validity is seven days.
-- Expired quotations require a new diagnosis before new repair authorization.
-- Historical quotations must be preserved.
-- Diagnostic fees must be clearly identified as paid or unpaid to prevent duplicate charges.
+Quotation items may reference the corresponding diagnosis items.
 
-## 5.9 Out of Scope
+### 7.2. Customer Selection
 
-The following features are not included in the initial release:
+The customer may accept or reject individual quotation items.
 
-- Automatic customer notifications.
-- Customer-facing quotation portals.
-- Electronic signatures.
-- Electronic tax invoicing.
-- Multiple quotation versions.
-- Automatic OBD-II scanner integration.
+Each quotation item has one of three acceptance states:
 
-## 5.10 Expected Outcome
+- `ACCEPTED`
+- `REJECTED`
+- `PENDING`
 
-SAM provides a controlled quotation process that connects vehicle diagnoses with customer authorization and work order creation.
+Only accepted items may be included in the resulting work order.
 
-The system ensures that the workshop performs only authorized repairs, maintains accurate cost information, and preserves quotation history for future consultation.
+### 7.3. Quotation Totals
 
----
+The quotation must display:
 
-# 6. Work Order Management
+- Item descriptions.
+- Item quantities.
+- Unit prices.
+- Subtotals.
+- Overall total.
 
-## Objective
+The values agreed upon in the quotation must be preserved when accepted items are transferred to a work order.
 
-Define how SAM creates, organizes, assigns, and manages work orders after a customer authorizes vehicle repairs.
+### 7.4. Quotation Acceptance
 
-The system must allow the workshop administrator to track repair activities, assigned personnel, work progress, and vehicle delivery.
+When the customer accepts the quotation, SAM displays a confirmation asking whether to proceed with creating a work order.
 
-## 6.1 Preconditions
+The confirmation must not require the customer to repeat the item selection.
 
-- The customer and vehicle must be registered in SAM.
-- An existing diagnostic record must be available.
-- The customer must have authorized the repairs.
-- If a quotation was created, it must be accepted before proceeding.
-- Work order creation must be confirmed by the administrator.
+### 7.5. Quotation Validity and Expiration
 
-## 6.2 Work Order Creation
+A quotation has a validity period of 7 days and an additional 7-day grace period.
 
-SAM allows the administrator to create a work order using information from:
+After 14 days, an expired quotation without a resulting work order becomes eligible for physical deletion.
 
-- Customer records.
-- Vehicle records.
-- Diagnostic records.
-- Accepted quotation, when available.
+Quotation information associated with a created work order must be preserved as part of the relevant historical records.
 
-**Since quotations are optional, a work order may also be created without one when the customer has directly authorized the repairs.**
+### 7.6. New Work After a Previous Diagnosis
 
-**Each work order must have a unique identifier.**
+A new diagnosis is required before creating a work order for a later visit or a new repair case.
 
-### 6.2.1 Customer Information
+A diagnosis may generate a maximum of one work order.
 
-- Customer name.
-- Contact phone number.
+## 8. Flow 6 — Work Order Management
 
-### 6.2.2 Vehicle Information
+### 8.1. Work Order Creation
 
-- Make.
-- Model.
-- Year.
-- VIN, when available.
-- License plate, when available.
+A work order is created from a diagnosis.
 
-### 6.2.3 Repair Information
+A quotation may be associated with the work order, but it is not mandatory.
 
-- Associated diagnostic.
-- Authorized failures.
-- Approved repair activities.
-- Additional observations.
-- Estimated costs, when available.
+Only accepted quotation items may be transferred from a quotation.
 
-### 6.2.4 Assignment Information
+A diagnosis may generate a maximum of one work order.
 
-- Assigned head mechanic.
-- Assigned assistants, when applicable.
+### 8.2. Work Order Information
 
-## 6.3 Work Order Assignment
+A work order contains:
 
-The administrator assigns the work order to the personnel responsible for performing the repairs.
+- Workshop reference.
+- Related diagnosis.
+- Optional quotation.
+- Customer information at creation time.
+- Work order items.
+- Agreed quantities and prices.
+- Current status.
+- Creation and update dates.
 
-SAM must allow the administrator to:
+The vehicle is obtained through the related diagnosis.
 
-- Select the responsible mechanic.
-- Associate one or more assistants.
-- Review assigned personnel.
-- Modify assignments when necessary.
+Customer information must be preserved as a snapshot so that historical work orders remain accurate if the customer's information changes later.
 
-**Mechanics and assistants do not have individual SAM accounts in the initial release.**
+### 8.3. Work Order Items
 
-**The administrator is responsible for recording assignments and updating work progress based on information received from the workshop personnel.**
+Work order items represent the actual jobs or repairs authorized for execution.
 
-## 6.4 Work Order Statuses
+They are separate from diagnosis checklist items.
 
-The proposed statuses are:
+Each work order item must preserve its description, quantity, unit price, and relevant agreed information.
 
-- Status
-- Description
-- Pending
-- The work order has been created but work has not started.
-- In Progress
-- Repair activities are being performed.
-- Paused
-- Work has temporarily stopped.
-- Completed
-- All authorized repair activities have been completed.
-- Delivered
-- The vehicle has been returned to the customer.
+### 8.4. Work Order Status
 
-## 6.5 Work Progress
+The proposed V1 statuses are:
 
-The administrator must be able to:
+- `OPEN`
+- `IN_PROGRESS`
+- `PAUSED`
+- `COMPLETED`
+- `CANCELLED`
 
-- Consult the current work order status.
-- Review authorized repair activities.
-- Record observations and relevant updates.
-- Identify the personnel assigned to the work order.
-- Review the work order history.
-- The system must preserve relevant information about the work performed.
+Status changes must be recorded in the work order status history.
 
-## 6.6 Work Order Completion
+### 8.5. Employee Assignment
 
-When all authorized repairs are finished:
+Individual employee accounts and employee-level work order assignment are excluded from V1.
 
-- The administrator verifies the completed activities.
-- The work order status changes to Completed.
-- The administrator contacts the customer.
-- The customer is informed that the vehicle is ready for delivery.
+The workshop operates through its shared account.
 
-## 6.7 Vehicle Delivery
+## 9. Flow 7 — Work Order Pause and Resume
 
-Once the customer collects the vehicle:
+### 9.1. Pausing a Work Order
 
-- The administrator records the delivery.
-- The work order status changes to Delivered.
-- The delivery date is stored.
-- The repair history remains associated with the vehicle and customer.
+An active work order may be paused.
 
-**If applicable, the administrator may register warranty information through the Warranty Management flow.**
+The user must select a reason from a predefined list.
 
-## 6.8 Business Rules
+An additional note may be entered to provide more context.
 
-- Every work order must be associated with a registered vehicle and customer.
-- A work order must reference an existing diagnostic.
-- Only customer-authorized repairs may be included.
-- A quotation is optional.
-- Accepted quotations may be used to populate work order information.
-- Work order creation requires administrator confirmation when initiated through an accepted quotation.
-- Only the administrator updates work order information in SAM.
-- Mechanics and assistants do not access SAM directly in the initial release.
-- Work order history must be preserved after delivery.
+### 9.2. Resuming a Work Order
 
-## 6.9 Out of Scope
+A paused work order may be resumed.
 
-- Individual employee accounts.
-- Direct mechanic access to work orders.
-- Automatic employee assignment.
-- Automated time tracking.
-- Customer-facing work order tracking.
+Its status returns to the appropriate active state.
 
-## 6.10 Expected Outcome
+### 9.3. Status History
 
-SAM provides an organized record of authorized repairs, assigned personnel, work progress, completion, and vehicle delivery.
+SAM must preserve work order status changes, including:
 
----
+- Previous status.
+- New status.
+- Pause reason, when applicable.
+- Optional note.
+- Date and time of the change.
 
-# 7. Work Order Pause and Resume
+## 10. Flow 8 — Inventory Management
 
-## Objective
+### 10.1. Inventory Items
 
-Define how the administrator temporarily pauses and resumes work orders while preserving the reason for interruptions.
+The workshop can register and manage inventory items.
 
-This flow is intended to reflect the unpredictable nature of automotive repairs.
+Each item includes information such as:
 
-## 7.1 Preconditions
-
-- An existing work order must be available.
-- The work order must be In Progress.
-
-## 7.2 Pause Work Order
-
-When repair activities must stop temporarily, the administrator selects the Pause action.
-
-SAM displays a list of predefined pause reasons.
-
-Proposed reasons:
-- Waiting for parts.
-- Waiting for customer authorization.
-- Additional diagnosis required.
-- Waiting for external service.
-- Technical complications.
-- Waiting for vehicle testing.
-- Other.
-
-**If Other is selected, the administrator may enter an additional explanation.**
-
-## 7.3 Pause Confirmation
-
-Before changing the status, SAM should allow the administrator to review the selected reason.
-
-After confirmation:
-
-- The work order status changes to Paused.
-- The pause date and time are recorded.
-- The selected reason is stored.
-
-**Additional observations may be recorded.**
-
-## 7.4 Resume Work Order
-
-When repair activities can continue:
-
-- The administrator opens the paused work order.
-- Selects Resume.
-- SAM changes the status back to In Progress.
-- The resume date and time are recorded.
-- The previous pause information must remain available in the work order history.
-
-## 7.5 Multiple Pauses
-
-A work order may be paused and resumed multiple times.
-
-Each interruption must generate a separate historical record containing:
-
-- Pause date and time.
-- Pause reason.
-- Additional observations, when provided.
-- Resume date and time.
-
-## 7.6 Business Rules
-
-- Only work orders with In Progress status may be paused.
-- Pausing a work order requires selecting a reason.
-- Other must allow an additional explanation.
-- A Paused work order cannot be treated as Completed.
-- Resuming a work order changes its status to In Progress.
-- Previous pause records must never be overwritten.
-- The administrator is responsible for recording pauses and resumptions.
-- 7.8 Out of Scope
-- Automatic pause detection.
-- Direct mechanic interaction.
-- Automatic notifications to employees.
-- Automatic deadline recalculation.
-
-## 7.7 Expected Outcome
-
-SAM provides visibility into interruptions during repairs and preserves the reasons and duration of each pause.
-
----
-
-# 8. Inventory Management
-
-## Objective
-
-Define how SAM records and manages the workshop's basic inventory.
-
-The initial release will provide simple stock control rather than advanced warehouse management.
-
-## 8.1 Preconditions
-
-- The administrator must have access to the workshop account.
-- Inventory records must belong to the corresponding workshop.
-
-## 8.2 Inventory Registration
-
-The administrator can register inventory items.
-
-Each item should include:
-
-- Item name.
+- Name.
 - Description.
-- Item category.
 - Current quantity.
-- Measurement unit.
-- Unit cost, when available.
-- Minimum stock level, when applicable.
+- Unit of measurement.
+- Optional storage location.
+- Optional category or classification.
 
-**The system must assign a unique identifier to each inventory item.**
+Supplier management, purchase orders, and multiple warehouses are excluded from V1.
 
-## 8.3 Inventory Categories
+### 10.2. Inventory Movements
 
-Possible categories include:
+Inventory changes must be recorded through movements.
 
-- Spare parts.
-- Oils and lubricants.
-- Fluids.
-- Filters.
-- Consumables.
-- Other materials.
+The supported movement types are:
 
-**Categories may be adjusted as the workshop's needs become clearer.**
+- `IN` — Adds stock.
+- `OUT` — Removes stock.
+- `ADJUSTMENT` — Corrects the recorded quantity.
 
-## 8.4 Stock Management
+Each movement records the affected item, quantity, movement type, date, and relevant notes.
 
-The administrator must be able to:
+### 10.3. Stock Control
 
-- Register new items.
-- Consult current stock.
-- Update item information.
-- Register stock increases.
-- Register stock decreases.
-- Correct inventory quantities when necessary.
+The system must prevent stock from becoming negative.
 
-**SAM should distinguish between stock increases and decreases.**
+The current stock balance must remain consistent with recorded inventory movements.
 
-## 8.5 Inventory Movements
+Stock updates and movement creation must be handled transactionally.
 
-Every stock movement should record:
+### 10.4. Inventory Used in Repairs
 
-- Inventory item.
-- Movement type (increase or decrease).
-- Quantity.
-- Date and time.
-- Reason or observation.
-- Associated work order, when applicable.
+When inventory is used for a specific repair, the stock-out movement must be linked to the corresponding work order item.
 
-**This provides a basic history of inventory changes.**
+This provides a clear relationship between the consumed item and the repair performed.
 
-## 8.6 Low Stock Identification
+## 11. Flow 9 — Financial Management
 
-SAM should allow the administrator to define a minimum stock level for inventory items.
+### 11.1. Financial Transactions
 
-When an item's quantity reaches or falls below that level, the system should identify it as low stock.
-
-The administrator can consult these items through an inventory warning or filtered view.
-
-## 8.7 Work Order Relationship
-
-When parts or materials are used during a repair, the administrator may associate the corresponding inventory movement with the work order.
-
-This relationship can help identify which materials were used for a particular vehicle.
-
-Automatic inventory deductions are not assumed in this initial proposal.
-
-## 8.8 Business Rules
-
-- Inventory records belong to a workshop.
-- Only the administrator manages inventory in the initial release.
-- Stock movements must be recorded.
-- Inventory quantities must not be silently overwritten.
-- Historical inventory movements must be preserved.
-- Low stock identification depends on the configured minimum quantity.
-- Advanced warehouse location management is not included.
-
-## 8.9 Out of Scope
-
-- Multiple warehouse locations.
-- Shelf and storage location tracking.
-- Tool management.
-- Supplier management.
-- Purchase order management.
-- Barcode scanning.
-- Automatic inventory purchasing.
-- Advanced inventory forecasting.
-
-## 8.10 Expected Outcome
-
-SAM provides basic visibility into available parts and materials, their quantities, and their movements.
-
----
-
-# 9. Financial Management
-
-## Objective
-
-Define how SAM records workshop income and expenses and provides basic financial information for administrative control.
-
-The initial release focuses on income, expenses, and expense monitoring.
-
-## 9.1 Preconditions
-
-- The administrator must have access to the workshop account.
-- Financial records must be associated with the corresponding workshop.
-
-## 9.2 Income Registration
-
-The administrator can register income received by the workshop.
-
-Each income record should include:
-
-- Description.
-- Amount.
-- Date.
-- Related work order, when applicable.
-- Payment method, if recorded.
-- Additional observations.
-
-**Income may originate from repair services, diagnostics, or other workshop activities.**
-
-## 9.4 Expense Registration
-
-The administrator can register workshop expenses.
-
-Each expense record should include:
-
-- Description.
-- Amount.
-- Date.
-- Expense category.
-- Payment method, if recorded.
-- Additional observations.
-- Proposed expense categories:
-- Spare parts.
-- Materials and consumables.
-- Tools and equipment.
-- Utilities.
-- Rent.
-- Maintenance.
-- Other operating expenses.
-
-## 9.4 Expense Control
-
-SAM should allow the administrator to:
-
-- Consult registered expenses.
-- Filter expenses by category.
-- Filter expenses by date.
-- Review total expenses for a selected period.
-- Identify major expense categories.
-
-**This information helps the workshop understand where its money is being spent.**
-
-## 9.5 Financial Reports
-
-The initial release should provide:
-
-### 9.5.1 Income Report
-
-- Total income for a selected period.
-- Income records.
-- Income associated with work orders, when applicable.
-
-### 9.5.2 Expense Report
-
-- Total expenses for a selected period.
-- Expense records.
-- Expense breakdown by category.
-
-### 9.5.3 Financial Summary
-
-- Total income.
-- Total expenses.
-- Difference between income and expenses.
-
-**The difference represents a basic financial balance, not necessarily the workshop's complete accounting profit.**
-
-## 9.6 Business Rules
-
-- Financial records must belong to a workshop.
-- Only the administrator manages financial records in the initial release.
-- Income and expenses must be recorded separately.
-- Financial amounts must be validated.
-- Financial records must preserve their historical information.
-- Reports must use registered financial records.
-- Financial reports must support date-based consultation.
-
-## 9.7 Out of Scope
-
-- Advanced accounting.
-- Payroll management.
-- Tax calculations and declarations.
-- Electronic tax invoicing.
-- SAT integration.
-- Bank account integration.
-- Automated payment processing.
-- Advanced profitability analysis.
-
-## 9.8 Expected Outcome
-
-SAM provides the administrator with a basic financial overview of the workshop's income and expenses, helping improve expense control and administrative decisions.
-
----
-
-# 10.  Warranty Management
-
-## Objective
-
-Define how SAM records, manages, and consults warranties associated with completed repairs.
-
-The system must preserve warranty information and distinguish active warranties from expired ones.
-
-## 10.1 Preconditions
-
-- A work order must exist.
-- The work order must have reached the Delivered status.
-- The completed repair must be eligible for a warranty, when applicable.
-
-## 10.2 Warranty Registration
-
-The administrator may register a warranty after completing and delivering a vehicle.
-
-Each warranty record should include:
-
-- Associated work order.
-- Customer.
-- Vehicle.
-- Covered repair or service.
-- Warranty start date.
-- Warranty expiration date or duration.
-- Warranty conditions.
-- Additional observations.
-
-**Warranty duration and conditions must be configurable or defined according to workshop policy.**
-
-## 10.3 Active Warranty Consultation
-
-SAM should allow the administrator to consult active warranties.
-
-The administrator should be able to search by:
-
-- Customer.
-- Vehicle.
-- Work order.
-- Warranty status.
-- Active warranties must remain available for administrative consultation.
-
-## 10.4 Warranty Expiration
-
-When a warranty reaches its expiration date:
-
-- SAM identifies the warranty as Expired.
-- It is removed from the active warranty view.
-- The historical warranty record remains stored.
-- The administrator may consult it when reviewing the customer's service history.
-- Expired warranties must not be physically deleted.
-
-## 10.5 Historical Warranty Records
-
-Warranty information must remain associated with:
-
-- The original work order.
-- The vehicle.
-- The customer.
-- The covered repairs.
-
-**This allows the workshop to review previous warranty commitments even after expiration or vehicle ownership changes.**
-
-## 10.6 Business Rules
-
-- Warranties must be associated with completed and delivered work orders.
-- Not every repair necessarily includes a warranty.
-- Warranty conditions must be recorded.
-- Expired warranties must remain in the database.
-- Expired warranties must not appear in the active warranty view.
-- Historical warranty records must remain accessible.
-- Warranty duration and coverage rules are still to be defined.
-
-## 10.7 Out of Scope
-
-- Automatic warranty claim approval.
-- Customer-facing warranty portal. 
-- Automatic customer notifications.
-- Supplier or manufacturer warranty integrations.
-- Complex warranty claim management.
-
-## 10.8 Expected Outcome
-
-SAM provides a reliable record of workshop warranties and allows the administrator to distinguish active commitments from historical ones.
-
----
-
-# 11. Reports and Historical Records
-
-## Objective
-
-Define how SAM presents operational, financial, and historical information to help the administrator understand workshop activity.
-
-The system should centralize relevant information without requiring the administrator to manually review every individual record.
-
-## 11.1 Preconditions
-
-- The workshop must have registered information in SAM.
-- The administrator must have access to the workshop account.
-- Reports must use existing system records.
-
-## 11.2 Operational Reports
-
-SAM should provide information about workshop operations.
-
-### 11.2.1 Work Order Summary
-- Total work orders.
-- Pending work orders.
-- Work orders in progress.
-- Paused work orders.
-- Completed work orders.
-- Delivered work orders.
-
-## 11.2.2 Work Order History
-- Work order identification.
-- Customer.
-- Vehicle.
-- Authorized repairs.
-- Assigned personnel.
-- Current or final status.
-- Creation and delivery dates.
-
-## 11.2.3 Vehicle Service History
-
-The administrator may consult a vehicle's historical information, including:
-
-- Diagnostics.
-- Quotations.
-- Work orders.
-- Completed repairs.
-- Warranties.
-
-**Historical information must remain associated with the vehicle even if its owner changes.**
-
-## 11.3 Financial Reports
-
-SAM should provide access to the financial reports defined in Financial Management:
-
-- Income reports.
-- Expense reports.
-- Financial summaries.
-- Expense category breakdowns.
-
-**Reports must support date-based filtering.**
-
-## 11.4 Inventory Reports
-
-The administrator should be able to consult basic inventory information:
-
-- Current stock.
-- Low stock items.
-- Inventory movements.
-- Stock increases and decreases.
-- Advanced inventory analytics are not included in the initial release.
-
-## 11.5 Search and Filtering
-
-SAM should provide search and filtering options to help the administrator find historical information.
-
-Proposed filters include:
-
-- Date range.
-- Customer.
-- Vehicle.
-- Work order status.
-- Assigned personnel.
-- Financial category.
-- Inventory item.
-
-**Available filters will depend on the report being consulted.**
-
-## 11.6 Historical Data Preservation
-
-SAM must preserve important records even when they are no longer active.
+SAM records workshop-related income and expenses.
 
 Examples include:
 
-- Delivered work orders.
-- Rejected quotations.
-- Expired quotations.
-- Previous diagnostics.
-- Expired warranties.
-- Previous vehicle ownership information.
-- Historical inventory movements.
-- Financial transactions.
+- Repair payments.
+- Diagnosis payments.
+- Parts purchases.
+- Electricity.
+- Rent.
+- Office supplies.
+- Paper rolls.
+- Other workshop-related expenses.
 
-**Historical records should remain available for administrative consultation.**
+Financial transactions do not require a work order relationship.
 
-## 11.7 Business Rules
+A transaction may optionally be linked to a work order when relevant.
 
-- Reports must use existing workshop data.
-- Information must be isolated by workshop.
-- Historical records must not be physically deleted as part of normal status changes.
-- Reports must reflect the current state of the underlying records.
-- Financial reports must use registered income and expenses.
-- Vehicle history must remain available after ownership changes.
-- Only the administrator accesses reports in the initial release.
+### 11.2. Transaction Information
 
-## 11.8 Out of Scope
+A financial transaction includes:
 
-- Advanced business intelligence.
-- Predictive analytics.
-- AI-generated business recommendations.
-- Automated financial forecasting.
-- Custom report builder.
-- External accounting integrations.
-- Customer-facing reports.
+- Transaction type: income or expense.
+- Category.
+- Description.
+- Amount.
+- Date.
+- Optional work order reference.
+- Relevant notes.
 
-## 11.9 Expected Outcome
+### 11.3. Currency
 
-SAM provides a centralized view of workshop activity, financial information, inventory status, and historical records, allowing the administrator to make better-informed decisions.
+SAM V1 uses Mexican pesos (MXN) exclusively.
 
----
+Multi-currency support is outside the scope of V1.
 
-### Notes:
-- Out of Scope sections are possible future releases.
-- Updates to be released soon.
+### 11.4. Financial Reports
+
+SAM generates reports based on recorded financial transactions.
+
+Reports must support the review of:
+
+- Total income.
+- Total expenses.
+- Financial balance.
+- Expense categories.
+- Income and expense trends over selected periods.
+
+Reports must be derived from stored financial records rather than independently maintained totals.
+
+## 12. Flow 10 — Warranty Management
+
+### 12.1. Warranty Creation
+
+A warranty is associated with a specific work order item.
+
+Each work order item may have a maximum of one warranty in V1.
+
+Warranty information may include:
+
+- Start date.
+- End date or duration.
+- Terms and conditions.
+- Description.
+- Status.
+
+### 12.2. Warranty Claims
+
+A warranty claim may be registered against the corresponding warranty.
+
+The claim must preserve its description, registration date, status, and resolution information.
+
+Warranty records must remain linked to the original work order item.
+
+## 13. Flow 11 — Reports and Historical Records
+
+### 13.1. Operational Reports
+
+SAM provides reports based on existing workshop records.
+
+These may include:
+
+- Vehicle service history.
+- Work order history.
+- Inventory movements and stock.
+- Financial income and expenses.
+- Warranty records.
+- Diagnosis and quotation history when retained.
+
+### 13.2. Historical Information
+
+Historical records must preserve relevant information from the time an operation occurred.
+
+Changes to current customer, vehicle, or workshop information must not rewrite historical work order details.
+
+### 13.3. Audit Records
+
+SAM records relevant operations in an audit log.
+
+Audit records may include:
+
+- Workshop.
+- Shared account.
+- Action performed.
+- Affected entity.
+- Date and time.
+- Operation outcome.
+- Previous and new values when relevant.
+
+Because V1 uses a shared workshop account, audit records cannot reliably identify the individual employee who performed an action.
+
+Audit records must not expose passwords, session identifiers, or other unnecessary sensitive information.
+
+## 14. V1 Scope Exclusions
+
+The following features are outside the initial version:
+
+- Individual employee login accounts.
+- Employee profiles and role-based permissions.
+- Individual employee action attribution.
+- Employee assignment to work orders.
+- Diagnosis photo and file attachments.
+- Supplier management.
+- Purchase order management.
+- Multiple inventory warehouses.
+- Shared vehicle records or cross-workshop vehicle history.
+- Multi-currency support.
+- Advanced multi-account and user-profile management.
+
+These features may be evaluated for future versions without changing the fundamental purpose of SAM V1.
+
+## 15. Related Documentation
+
+- Project Definition
+- Functional Requirements
+- Non-Functional Requirements
+- User Roles and Permissions
+- System Architecture
+- Database Design
