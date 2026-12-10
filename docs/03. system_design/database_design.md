@@ -906,9 +906,9 @@ The following decisions are confirmed for V1:
 
 ## 22. Related Documentation
 
-- Project Definition
-- Functional Requirements
-- Non-Functional Requirements
-- User Roles and Permissions
-- User Flows
-- System Architecture
+- Project Definition.
+- Functional Requirements.
+- Non-Functional Requirements.
+- User Roles and Permissions.
+- User Flows.
+- System Architecture.
